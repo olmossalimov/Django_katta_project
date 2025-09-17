@@ -1,0 +1,11 @@
+{%  extends 'news/base.html' %}
+{% load static %} 
+
+{% block content %}
+<h1>{{ category.name }}</h1>
+<hr style=with: 7px>
+{% for category_new in category_news %}
+{{ category_new.title}}
+</br>
+{% endfor %}
+{% endblock content %}

@@ -1,10 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+{% extends 'news/base.html' %}
+{%load static %}
+{% block content %}
 
-</body>
-</html>
+<div style="text-align: center;">
+    <h1>{{ new.title }}</h1>
+    <hr>
+
+    <p>{{ new.body }}</p>
+    <hr>
+
+    <img src="{{ new.image.url }}" alt="good job" width="500px">
+    <p><small>Published on: {{ new.created_at|date:"F j, Y, g:i a" }}</small></p>
+</div>
+{%endblock content%}

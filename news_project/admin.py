@@ -1,18 +1,21 @@
 from django.contrib import admin
-from .models import News, Category
+from .models import News, Category, Contacts
 
-# 1-usul
-# admin.site.register(News)
-# admin.site.register(Category)
+# Register your models here.
 
-# 2-usul
+#admin.site.register(News)
+#admin.site.register(Category)
+
 @admin.register(Category)
-class CategoryAdmin(admin.ModelAdmin):
-    list_display = ["name"]
+class  CategoryAdmin (admin.ModelAdmin):
+    list_display = ['name']
+
 
 @admin.register(News)
 class NewsAdmin(admin.ModelAdmin):
-    list_display = ["title", "slug", "created_at", "status"]
-    list_filter = ["title", "status", "created_at"]
-    prepopulated_fields = {"slug":("title", )}
-    search_fields = ["title"]
+    list_display = ['title', 'slug', 'created_at', 'status']
+    list_filter = ['title', 'created_at']
+    prepopulated_fields = {'slug':('title',)}
+    search_fields = ['title']
+
+admin.site.register(Contacts)

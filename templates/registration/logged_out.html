@@ -1,0 +1,7 @@
+{% extends 'news/base.html' %}
+{% load static %}
+{% block title %} LOG OUT {% endblock title%}
+{% block content %}
+    <h3>Siz saytdan chiqdingiz</h3>
+    <a href="{% url 'login' %}"><button style="border: 2px solid red">QAYTA LOGIN</button></a>
+{% endblock content%}

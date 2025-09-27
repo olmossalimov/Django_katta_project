@@ -1,0 +1,15 @@
+
+{% extends 'news/base.html' %}
+{% load static %}
+{% block content%}
+<h2>{{ delete.title | truncatewords:5 }}</h2>
+<p>{{ delete.body }}</p>
+<img src="{{ delete.image.url }}" width="700px"> 
+<br>
+<h1> Rostanham shuni o'chirmoqchimisiz?</h1>
+<form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" style="border: 2px solid red; border-radius: 10px; background-color: lime"><b>Ha O'chirmoqchiman</b> </button>
+    <br>
+    <br>
+{% endblock content%}

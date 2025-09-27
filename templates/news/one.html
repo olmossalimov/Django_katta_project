@@ -10,6 +10,14 @@
     <hr>
 
     <img src="{{ new.image.url }}" alt="good job" width="500px">
-    <p><small>Published on: {{ new.created_at|date:"F j, Y, g:i a" }}</small></p>
+    <hr>
+    <hr>
+    <div style="display: flex; justify-content: center; gap: 50px">
+    <a href="{% url 'update_news' new.slug %}"><button type="submit" style="border: 2px solid green; border-radius: 10px; background-color: yellow; color: black; font-size: 20px; font-weight: bold">Tahrirlash</button></a>
+    <a href="{% url 'delete_news' new.slug %}"><button type="submit" style="border: 2px solid black; border-radius: 10px; background-color: red; color: black; font-size: 20px; font-weight: bold">Ochirish</button></a>
+    </div>
+    <br>
+    <br>
+
 </div>
 {%endblock content%}

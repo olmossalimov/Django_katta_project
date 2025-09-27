@@ -1,0 +1,12 @@
+{% extends 'news/base.html' %}
+{% load static %}
+
+{% block content %}
+<h1 style="color: red;">{{ category.name }} yangiliklari</h1>
+<hr size="10" style="color: red;">
+
+{% for category_new in category_news %}
+<h4><a href="{% url 'detail' category_new.id %}">{{ category_new.title }}</a></h4>
+</br>
+{% endfor %}
+{% endblock content %}

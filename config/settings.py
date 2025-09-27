@@ -36,7 +36,10 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'news_project',  # Sen yaratgan app
+    'news_project',
+    'crispy_forms',
+    'crispy_bootstrap5',
+    'accounts'      # Sen yaratgan app
 ]
 
 MIDDLEWARE = [
@@ -127,8 +130,12 @@ STATICFILES_FINDERS = [
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media/'  # to‘g‘rilandi (avval "mediA" edi)
 
+CRISPY_ALLOWED_TEMPLATE_PACKS = ("bootstap5",)
+CRISPY_TEMPLATE_PACK = "bootstrap5"
+
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+LOGIN_REDIRECT_URL = 'home_page_view'

@@ -6,48 +6,72 @@
     <div class="row">
       <div class="col-lg-8 col-md-8 col-sm-8">
         <div class="slick_slider">
-          {% for new in news%}
-          <div class="single_iteam"> <a href="{% url 'detail' new.id %}"> <img src="{{ new.image.url }}" alt=""></a>
+          {% for new in news %}
+          <div class="single_iteam">
+            <a href="{% url 'detail' new.slug %}">
+              <img src="{{ new.image.url }}" alt="">
+            </a>
             <div class="slider_article">
-              <h2><a class="slider_tittle" href="{% url 'detail' new.id %}">{{ new.title | truncatewords:5 }}</a></h2>
-              <p>{{ new.body | truncatewords:30 }}</p>
+              <h2>
+                <a class="slider_tittle" href="{% url 'detail' new.slug %}">
+                  {{ new.title|truncatewords:5 }}
+                </a>
+              </h2>
+              <p>{{ new.body|truncatewords:30 }}</p>
             </div>
           </div>
-         {% endfor %}
+          {% endfor %}
         </div>
       </div>
       <div class="col-lg-4 col-md-4 col-sm-4">
         <div class="latest_post">
-          <h2><span>Latest post</span></h2>
+          <h2><span>So'nggi yangiliklar</span></h2>
           <div class="latest_post_container">
             <div id="prev-button"><i class="fa fa-chevron-up"></i></div>
             <ul class="latest_postnav">
-              {% for new in news%}
+              {% for new in news %}
               <li>
-                <div class="media"> <a href="{% url 'detail' new.id %}" class="media-left"> <img alt="" src="{{new.image.url}}"> </a>
-                  <div class="media-body"> <a href="{% url 'detail' new.id %}" class="catg_title"> {{new.title | truncatewords:10}}</a> </div>
+                <div class="media">
+                  <a href="{% url 'detail' new.slug %}" class="media-left">
+                    <img alt="" src="{{ new.image.url }}">
+                  </a>
+                  <div class="media-body">
+                    <a href="{% url 'detail' new.slug %}" class="catg_title">
+                      {{ new.title|truncatewords:10 }}
+                    </a>
+                  </div>
                 </div>
               </li>
               {% endfor %}
             </ul>
-            <div id="next-button"><i class="fa  fa-chevron-down"></i></div>
+            <div id="next-button"><i class="fa fa-chevron-down"></i></div>
           </div>
         </div>
       </div>
     </div>
   </section>
+
   <section id="contentSection">
     <div class="row">
       <div class="col-lg-8 col-md-8 col-sm-8">
         <div class="left_content">
+          <!-- Sport -->
           <div class="single_post_content">
             <h2><span>Sport</span></h2>
             <div class="single_post_content_left">
               <ul class="business_catgnav  wow fadeInDown">
                 <li>
-                  <figure class="bsbig_fig"> <a href="{% url 'detail' thelast_sport_news.id %}" class="featured_img"> <img alt="" src="{{thelast_sport_news.image.url }}"> <span class="overlay"></span> </a>
-                    <figcaption> <a href="pages/single_page.html">{{ thelast_sport_news.title | truncatewords:5 }}</a> </figcaption>
-                    <p>{{thelast_sport_news.body | truncatewords:16}}</p>
+                  <figure class="bsbig_fig">
+                    <a href="{% url 'detail' thelast_sport_news.slug %}" class="featured_img">
+                      <img alt="" src="{{ thelast_sport_news.image.url }}">
+                      <span class="overlay"></span>
+                    </a>
+                    <figcaption>
+                      <a href="{% url 'detail' thelast_sport_news.slug %}">
+                        {{ thelast_sport_news.title|truncatewords:5 }}
+                      </a>
+                    </figcaption>
+                    <p>{{ thelast_sport_news.body|truncatewords:1 }}</p>
                   </figure>
                 </li>
               </ul>
@@ -56,236 +80,252 @@
               <ul class="spost_nav">
                 {% for sport_new in sport_news %}
                 <li>
-                  <div class="media wow fadeInDown"> <a href="{% url 'detail' sport_new.id %}" class="media-left"> <img alt="" src="{{ sport_new.image.url}}"> </a>
-                    <div class="media-body"> <a href="pages/single_page.html" class="catg_title"> {{ sport_new.title | truncatewords:5 }}</a> </div>
+                  <div class="media wow fadeInDown">
+                    <a href="{% url 'detail' sport_new.slug %}" class="media-left">
+                      <img alt="" src="{{ sport_new.image.url }}">
+                    </a>
+                    <div class="media-body">
+                      <a href="{% url 'detail' sport_new.slug %}" class="catg_title">
+                        {{ sport_new.title|truncatewords:5 }}
+                      </a>
+                    </div>
                   </div>
                 </li>
                 {% endfor %}
-          
-                  </div>
-                </li>
               </ul>
             </div>
           </div>
+
+          <!-- Jahon -->
           <div class="fashion_technology_area">
             <div class="fashion">
               <div class="single_post_content">
                 <h2><span>Jahon</span></h2>
                 <ul class="business_catgnav wow fadeInDown">
                   <li>
-                    <figure class="bsbig_fig"> <a href="{% url 'detail' thelast_jahon_news.id %}" class="featured_img"> <img alt="" src="{{thelast_jahon_news.image.url}}"> <span class="overlay"></span> </a>
-                      <figcaption> <a href="pages/single_page.html">{{thelast_jahon_news.title | truncatewords:5}}</a> </figcaption>
-                      <p>{{thelast_jahon_news.body | truncatewords:16}}</p>
+                    <figure class="bsbig_fig">
+                      <a href="{% url 'detail' thelast_jahon_news.slug %}" class="featured_img">
+                        <img alt="" src="{{ thelast_jahon_news.image.url }}">
+                        <span class="overlay"></span>
+                      </a>
+                      <figcaption>
+                        <a href="{% url 'detail' thelast_jahon_news.slug %}">
+                          {{ thelast_jahon_news.title|truncatewords:5 }}
+                        </a>
+                      </figcaption>
+                      <p>{{ thelast_jahon_news.body|truncatewords:17 }}</p>
                     </figure>
                   </li>
                 </ul>
                 <ul class="spost_nav">
-                  {% for jahon_new in jahon_news%}
+                  {% for jahon_new in jahon_news %}
                   <li>
-                    <div class="media wow fadeInDown"> <a href="{% url 'detail' jahon_new.id %}" class="media-left"> <img alt="" src="{{ jahon_new.image.url }}"> </a>
-                      <div class="media-body"> <a href="pages/single_page.html" class="catg_title">{{ jahon_new.title | truncatewords:5 }}</a> </div>
+                    <div class="media wow fadeInDown">
+                      <a href="{% url 'detail' jahon_new.slug %}" class="media-left">
+                        <img alt="" src="{{ jahon_new.image.url }}">
+                      </a>
+                      <div class="media-body">
+                        <a href="{% url 'detail' jahon_new.slug %}" class="catg_title">
+                          {{ jahon_new.title|truncatewords:5 }}
+                        </a>
+                      </div>
                     </div>
-                  
                   </li>
-                  {% endfor%}
+                  {% endfor %}
                 </ul>
               </div>
             </div>
+
+            <!-- Technology -->
             <div class="technology">
               <div class="single_post_content">
                 <h2><span>Technology</span></h2>
                 <ul class="business_catgnav">
-                  
-                  <li> 
-                    <figure class="bsbig_fig wow fadeInDown"> <a href="{% url 'detail' thelast_technology_news.id %}" class="featured_img"> <img alt="" src="{{thelast_technology_news.image.url}}"> <span class="overlay"></span> </a>
-                      <figcaption> <a href="pages/single_page.html">{{thelast_technology_news.title | truncatewords:5}}</a> </figcaption>
-                      <p>{{thelast_technology_news.body | truncatewords:16}}</p>
+                  <li>
+                    <figure class="bsbig_fig wow fadeInDown">
+                      <a href="{% url 'detail' thelast_technology_news.slug %}" class="featured_img">
+                        <img alt="" src="{{ thelast_technology_news.image.url }}">
+                        <span class="overlay"></span>
+                      </a>
+                      <figcaption>
+                        <a href="{% url 'detail' thelast_technology_news.slug %}">
+                          {{ thelast_technology_news.title|truncatewords:5 }}
+                        </a>
+                      </figcaption>
+                      <p>{{ thelast_technology_news.body|truncatewords:17 }}</p>
                     </figure>
                   </li>
                 </ul>
                 <ul class="spost_nav">
-              {% for technology_new in technology_news %}
-              <li>
-                <div class="media wow fadeInDown"> 
-                  <a href="{% url 'detail' technology_new.id %}" class="media-left"> 
-                    <img alt="" src="{{technology_new.image.url}}"> 
-                  </a>
-                  <div class="media-body"> 
-                    <a href="{% url 'detail' technology_new.id %}" class="catg_title"> 
-                      {{technology_new.title | truncatewords:5}}
-                    </a> 
-                   </div>
-                  </div>
-                </li>
-                {% endfor %}
+                  {% for technology_new in technology_news %}
+                  <li>
+                    <div class="media wow fadeInDown">
+                      <a href="{% url 'detail' technology_new.slug %}" class="media-left">
+                        <img alt="" src="{{ technology_new.image.url }}">
+                      </a>
+                      <div class="media-body">
+                        <a href="{% url 'detail' technology_new.slug %}" class="catg_title">
+                          {{ technology_new.title|truncatewords:5 }}
+                        </a>
+                      </div>
+                    </div>
+                  </li>
+                  {% endfor %}
                 </ul>
-
               </div>
             </div>
           </div>
+
+          <!-- Rasmlar -->
           <div class="single_post_content">
-            <h2><span>Photography</span></h2>
+            <h2><span>Rasmlar</span></h2>
             <ul class="photograph_nav  wow fadeInDown">
+              {% for new in news %}
               <li>
                 <div class="photo_grid">
-                  <figure class="effect-layla"> <a class="fancybox-buttons" data-fancybox-group="button" href="images/photograph_img2.jpg' %}" title="Photography Ttile 1"> <img src="{% static 'images/photograph_img2.jpg' %}" alt=""/></a> </figure>
+                  <figure class="effect-layla">
+                    <a class="fancybox-buttons" data-fancybox-group="button" href="{% url 'detail' new.slug %}" title="{{ new.title }}">
+                      <img src="{{ new.image.url }}" alt=""/>
+                    </a>
+                  </figure>
                 </div>
               </li>
-              <li>
-                <div class="photo_grid">
-                  <figure class="effect-layla"> <a class="fancybox-buttons" data-fancybox-group="button" href="images/photograph_img3.jpg' %}" title="Photography Ttile 2"> <img src="{% static 'images/photograph_img3.jpg' %}" alt=""/> </a> </figure>
-                </div>
-              </li>
-              <li>
-                <div class="photo_grid">
-                  <figure class="effect-layla"> <a class="fancybox-buttons" data-fancybox-group="button" href="images/photograph_img4.jpg' %}" title="Photography Ttile 3"> <img src="{% static 'images/photograph_img4.jpg' %}" alt=""/> </a> </figure>
-                </div>
-              </li>
-              <li>
-                <div class="photo_grid">
-                  <figure class="effect-layla"> <a class="fancybox-buttons" data-fancybox-group="button" href="images/photograph_img4.jpg' %}" title="Photography Ttile 4"> <img src="{% static 'images/photograph_img4.jpg' %}" alt=""/> </a> </figure>
-                </div>
-              </li>
-              <li>
-                <div class="photo_grid">
-                  <figure class="effect-layla"> <a class="fancybox-buttons" data-fancybox-group="button" href="images/photograph_img2.jpg' %}" title="Photography Ttile 5"> <img src="{% static 'images/photograph_img2.jpg' %}" alt=""/> </a> </figure>
-                </div>
-              </li>
-              <li>
-                <div class="photo_grid">
-                  <figure class="effect-layla"> <a class="fancybox-buttons" data-fancybox-group="button" href="images/photograph_img3.jpg' %}" title="Photography Ttile 6"> <img src="{% static 'images/photograph_img3.jpg' %}" alt=""/> </a> </figure>
-                </div>
-              </li>
+              {% endfor %}
             </ul>
           </div>
+
+          <!-- O'zbekiston -->
           <div class="single_post_content">
-            <h2><span>Games</span></h2>
+            <h2><span>O'zbekiston</span></h2>
             <div class="single_post_content_left">
               <ul class="business_catgnav">
                 <li>
-                  <figure class="bsbig_fig  wow fadeInDown"> <a class="featured_img" href="pages/single_page.html"> <img src="{% static 'images/featured_img1.jpg' %}" alt=""> <span class="overlay"></span> </a>
-                    <figcaption> <a href="pages/single_page.html">Proin rhoncus consequat nisl eu ornare mauris</a> </figcaption>
-                    <p>Nunc tincidunt, elit non cursus euismod, lacus augue ornare metus, egestas imperdiet nulla nisl quis mauris. Suspendisse a phare...</p>
+                  <figure class="bsbig_fig  wow fadeInDown">
+                    <a class="featured_img" href="{% url 'detail' thelast_uzbek_news.slug %}">
+                      <img src="{{ thelast_uzbek_news.image.url }}" alt="">
+                      <span class="overlay"></span>
+                    </a>
+                    <figcaption>
+                      <a href="{% url 'detail' thelast_uzbek_news.slug %}">
+                        {{ thelast_uzbek_news.title|truncatewords:5 }}
+                      </a>
+                    </figcaption>
+                    <p>{{ thelast_uzbek_news.body|truncatewords:1 }}</p>
                   </figure>
                 </li>
               </ul>
             </div>
             <div class="single_post_content_right">
               <ul class="spost_nav">
+                {% for uzbek_new in uzbek_news %}
                 <li>
-                  <div class="media wow fadeInDown"> <a href="pages/single_page.html" class="media-left"> <img alt="" src="{% static 'images/post_img1.jpg' %}"> </a>
-                    <div class="media-body"> <a href="pages/single_page.html" class="catg_title"> Aliquam malesuada diam eget turpis varius 1</a> </div>
+                  <div class="media wow fadeInDown">
+                    <a href="{% url 'detail' uzbek_new.slug %}" class="media-left">
+                      <img alt="" src="{{ uzbek_new.image.url }}">
+                    </a>
+                    <div class="media-body">
+                      <a href="{% url 'detail' uzbek_new.slug %}" class="catg_title">
+                        {{ uzbek_new.title|truncatewords:5 }}
+                      </a>
+                    </div>
                   </div>
                 </li>
-                <li>
-                  <div class="media wow fadeInDown"> <a href="pages/single_page.html" class="media-left"> <img alt="" src="{% static 'images/post_img2.jpg' %}"> </a>
-                    <div class="media-body"> <a href="pages/single_page.html" class="catg_title"> Aliquam malesuada diam eget turpis varius 2</a> </div>
-                  </div>
-                </li>
-                <li>
-                  <div class="media wow fadeInDown"> <a href="pages/single_page.html" class="media-left"> <img alt="" src="{% static 'images/post_img1.jpg' %}"> </a>
-                    <div class="media-body"> <a href="pages/single_page.html" class="catg_title"> Aliquam malesuada diam eget turpis varius 3</a> </div>
-                  </div>
-                </li>
-                <li>
-                  <div class="media wow fadeInDown"> <a href="pages/single_page.html" class="media-left"> <img alt="" src="{% static 'images/post_img2.jpg' %}"> </a>
-                    <div class="media-body"> <a href="pages/single_page.html" class="catg_title"> Aliquam malesuada diam eget turpis varius 4</a> </div>
-                  </div>
-                </li>
+                {% endfor %}
               </ul>
             </div>
           </div>
         </div>
       </div>
-      <div class="col-lg-4 col-md-4 col-sm-4">
+
+      <!-- Right sidebar -->
+      <div class="col-lg-4 col-md-4 col-sm-4" style="margin-top: 30px">
         <aside class="right_content">
+          <!-- ommabop postlar (dynamic, top 4) -->
           <div class="single_sidebar">
-            <h2><span>Popular Post</span></h2>
+            <h2><span>Ommabop postlar</span></h2>
             <ul class="spost_nav">
+              {% for pop in news|slice:":4" %}
               <li>
-                <div class="media wow fadeInDown"> <a href="pages/single_page.html" class="media-left"> <img alt="" src="{% static 'images/post_img1.jpg' %}"> </a>
-                  <div class="media-body"> <a href="pages/single_page.html" class="catg_title"> Aliquam malesuada diam eget turpis varius 1</a> </div>
+                <div class="media wow fadeInDown">
+                  <a href="{% url 'detail' pop.slug %}" class="media-left">
+                    <img alt="" src="{{ pop.image.url }}">
+                  </a>
+                  <div class="media-body">
+                    <a href="{% url 'detail' pop.slug %}" class="catg_title">{{ pop.title|truncatewords:7 }}</a>
+                  </div>
                 </div>
               </li>
-              <li>
-                <div class="media wow fadeInDown"> <a href="pages/single_page.html" class="media-left"> <img alt="" src="{% static 'images/post_img2.jpg' %}"> </a>
-                  <div class="media-body"> <a href="pages/single_page.html" class="catg_title"> Aliquam malesuada diam eget turpis varius 2</a> </div>
-                </div>
-              </li>
-              <li>
-                <div class="media wow fadeInDown"> <a href="pages/single_page.html" class="media-left"> <img alt="" src="{% static 'images/post_img1.jpg' %}"> </a>
-                  <div class="media-body"> <a href="pages/single_page.html" class="catg_title"> Aliquam malesuada diam eget turpis varius 3</a> </div>
-                </div>
-              </li>
-              <li>
-                <div class="media wow fadeInDown"> <a href="pages/single_page.html" class="media-left"> <img alt="" src="{% static 'images/post_img2.jpg' %}"> </a>
-                  <div class="media-body"> <a href="pages/single_page.html" class="catg_title"> Aliquam malesuada diam eget turpis varius 4</a> </div>
-                </div>
-              </li>
+              {% endfor %}
             </ul>
           </div>
+
+          <!-- categories / video / comments tabs -->
           <div class="single_sidebar">
             <ul class="nav nav-tabs" role="tablist">
-              <li role="presentation" class="active"><a href="#category" aria-controls="home" role="tab" data-toggle="tab">Category</a></li>
-              <li role="presentation"><a href="#video" aria-controls="profile" role="tab" data-toggle="tab">Video</a></li>
-              <li role="presentation"><a href="#comments" aria-controls="messages" role="tab" data-toggle="tab">Comments</a></li>
+              <li role="presentation" class="active">
+                <a href="#category" aria-controls="home" role="tab" data-toggle="tab">Kategoriyalar</a>
+              </li>
+              <li role="presentation">
+                <a href="#video" aria-controls="profile" role="tab" data-toggle="tab">Video</a>
+              </li>
+              <li role="presentation">
+                <a href="#comments" aria-controls="messages" role="tab" data-toggle="tab">Izohlar</a>
+              </li>
             </ul>
             <div class="tab-content">
               <div role="tabpanel" class="tab-pane active" id="category">
                 <ul>
-                  <li class="cat-item"><a href="#">Sports</a></li>
-                  <li class="cat-item"><a href="#">Fashion</a></li>
-                  <li class="cat-item"><a href="#">Business</a></li>
-                  <li class="cat-item"><a href="#">Technology</a></li>
-                  <li class="cat-item"><a href="#">Games</a></li>
-                  <li class="cat-item"><a href="#">Life &amp; Style</a></li>
-                  <li class="cat-item"><a href="#">Photography</a></li>
+                  {% for category in categories %}
+                  <li class="cat-item">
+                    <a href="{% url 'category_news' category.name %}">{{ category.name }}</a>
+                  </li>
+                  {% endfor %}
                 </ul>
               </div>
               <div role="tabpanel" class="tab-pane" id="video">
                 <div class="vide_area">
-                  <iframe width="100%" height="250" src="{% static 'http://www.youtube.com/embed/h5QWbURNEpA?feature=player_detailpage" frameborder="0" allowfullscreen></iframe>
+                  <iframe width="100%" height="250" src="http://www.youtube.com/embed/h5QWbURNEpA?feature=player_detailpage" frameborder="0" allowfullscreen></iframe>
                 </div>
               </div>
               <div role="tabpanel" class="tab-pane" id="comments">
                 <ul class="spost_nav">
+                  {% for c in news|slice:"4:8" %}
                   <li>
-                    <div class="media wow fadeInDown"> <a href="pages/single_page.html" class="media-left"> <img alt="" src="{% static 'images/post_img1.jpg' %}"> </a>
-                      <div class="media-body"> <a href="pages/single_page.html" class="catg_title"> Aliquam malesuada diam eget turpis varius 1</a> </div>
+                    <div class="media wow fadeInDown">
+                      <a href="{% url 'detail' c.slug %}" class="media-left">
+                        <img alt="" src="{{ c.image.url }}">
+                      </a>
+                      <div class="media-body">
+                        <a href="{% url 'detail' c.slug %}" class="catg_title">{{ c.title|truncatewords:7 }}</a>
+                      </div>
                     </div>
                   </li>
-                  <li>
-                    <div class="media wow fadeInDown"> <a href="pages/single_page.html" class="media-left"> <img alt="" src="{% static 'images/post_img2.jpg' %}"> </a>
-                      <div class="media-body"> <a href="pages/single_page.html" class="catg_title"> Aliquam malesuada diam eget turpis varius 2</a> </div>
-                    </div>
-                  </li>
-                  <li>
-                    <div class="media wow fadeInDown"> <a href="pages/single_page.html" class="media-left"> <img alt="" src="{% static 'images/post_img1.jpg' %}"> </a>
-                      <div class="media-body"> <a href="pages/single_page.html" class="catg_title"> Aliquam malesuada diam eget turpis varius 3</a> </div>
-                    </div>
-                  </li>
-                  <li>
-                    <div class="media wow fadeInDown"> <a href="pages/single_page.html" class="media-left"> <img alt="" src="{% static 'images/post_img2.jpg' %}"> </a>
-                      <div class="media-body"> <a href="pages/single_page.html" class="catg_title"> Aliquam malesuada diam eget turpis varius 4</a> </div>
-                    </div>
-                  </li>
+                  {% endfor %}
                 </ul>
               </div>
             </div>
           </div>
+
+          <!-- sponsor -->
           <div class="single_sidebar wow fadeInDown">
             <h2><span>Sponsor</span></h2>
-            <a class="sideAdd" href="#"><img src="{% static 'images/add_img.jpg' %}" alt=""></a> </div>
+            <a class="sideAdd" href="#">
+              <img src="{% static 'images/add_img.jpg' %}" alt="">
+            </a>
+          </div>
+
+          <!-- category archive -->
           <div class="single_sidebar wow fadeInDown">
             <h2><span>Category Archive</span></h2>
             <select class="catgArchive">
-              <option>Select Category</option>
-              <option>Life styles</option>
-              <option>Sports</option>
-              <option>Technology</option>
-              <option>Treads</option>
+              <option>Kategoriya tanlang</option>
+              {% for category in categories %}
+              <option>{{ category.name }}</option>
+              {% endfor %}
             </select>
           </div>
+
+          <!-- links -->
           <div class="single_sidebar wow fadeInDown">
             <h2><span>Links</span></h2>
             <ul>
@@ -300,4 +340,3 @@
     </div>
   </section>
 {% endblock content %}
-  
